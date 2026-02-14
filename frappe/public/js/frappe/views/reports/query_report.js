@@ -744,7 +744,7 @@ frappe.views.QueryReport = class QueryReport extends frappe.views.BaseList {
 
 			this.last_ajax = frappe.call({
 				method: "frappe.desk.query_report.run",
-				type: "GET",
+				type: "POST", // filter data goes in request body, no URL length limit
 				args: {
 					report_name: this.report_name,
 					filters: filters,
